@@ -1,0 +1,43 @@
+# Ignore local stitch artifacts
+stitch_soft_match_predictor/
+
+# Node modules
+node_modules/
+functions/node_modules/
+
+# Build output
+dist/
+.vite/
+build/
+
+# Firebase local files
+.firebase/
+functions/.env
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editors/IDE
+.vscode/
+.idea/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Test coverage
+coverage/
+
+# Misc
+*.tgz
+package-lock.json
+pnpm-lock.yaml
+
+mocks/
