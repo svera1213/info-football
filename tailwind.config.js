@@ -4,13 +4,52 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Status tokens for match state — use as bg-status-live, bg-status-finished, bg-status-upcoming
-        // Never hardcode these colors directly in components
+        primary: '#a1d494',
+        secondary: '#9ed493',
+        background: '#10131a',
+        surface: '#10131a',
+        'surface-container': '#1d2026',
+        'surface-container-low': '#191c22',
+        'surface-container-high': '#272a31',
+        'surface-container-highest': '#32353c',
+        'surface-container-lowest': '#0b0e14',
+        'surface-variant': '#32353c',
+        'surface-bright': '#363940',
+        'on-surface': '#e1e2eb',
+        'on-surface-variant': '#c2c9bb',
+        'on-background': '#e1e2eb',
+        'primary-container': '#2d5a27',
+        'on-primary-container': '#9dd090',
+        'secondary-container': '#20511e',
+        'on-secondary-container': '#8dc383',
+        'tertiary-container': '#4b5058',
+        outline: '#8c9387',
+        'outline-variant': '#42493e',
+        error: '#ffb4ab',
+        'error-container': '#93000a',
+        'inverse-surface': '#e1e2eb',
+        'inverse-on-surface': '#2e3037',
         status: {
-          live: '#EF4444',      // red — match in progress
-          finished: '#6B7280',  // gray — match ended
-          upcoming: '#3B82F6',  // blue — match not started
+          live: '#ffb4ab',
+          finished: '#6B7280',
+          upcoming: '#3B82F6',
         },
+      },
+      fontFamily: {
+        'display-lg': ['Hanken Grotesk', 'sans-serif'],
+        'headline-lg': ['Hanken Grotesk', 'sans-serif'],
+        'headline-lg-mobile': ['Hanken Grotesk', 'sans-serif'],
+        'body-md': ['Inter', 'sans-serif'],
+        'body-sm': ['Inter', 'sans-serif'],
+        'label-caps': ['JetBrains Mono', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-caps': ['12px', { lineHeight: '16px', letterSpacing: '0.05em', fontWeight: '500' }],
       },
     },
   },

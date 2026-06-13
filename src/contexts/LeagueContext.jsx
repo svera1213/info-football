@@ -9,8 +9,7 @@ export function useLeague() {
 }
 
 export function LeagueProvider({ children }) {
-  // Default league is resolved in a dedicated design session; null = not yet selected
-  const [leagueId, setLeagueId] = useState(null)
+  const [leagueId, setLeagueId] = useState('2')
 
   return (
     <LeagueContext.Provider value={{ leagueId, setLeagueId }}>

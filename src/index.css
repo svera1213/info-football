@@ -1,3 +1,26 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+html,
+body,
+#root {
+	min-height: 100%;
+}
+
+body {
+	background: #10131a;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+	display: none;
+}
+
+.hide-scrollbar {
+	-ms-overflow-style: none;
+	scrollbar-width: none;
+}
+
+.glow-shadow-active {
+	box-shadow: 0 0 20px rgba(161, 212, 148, 0.15);
+}
