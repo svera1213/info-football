@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 
 import { getFixtureById } from '../services/fixturesService'
+import { toFixtureSummary } from '../utils/fixtureMapper'
 
 export function useFixtureDetail(fixtureId) {
   const [state, setState] = useState({ loading: true, data: null, error: null })
@@ -15,8 +16,11 @@ export function useFixtureDetail(fixtureId) {
     setState({ loading: true, data: null, error: null })
 
     getFixtureById(fixtureId)
-      .then((data) => {
-        if (!cancelled) setState({ loading: false, data, error: null })
+      .then((raw) => {
+        if (!cancelled) {
+          const mapped = toFixtureSummary(raw)
+          setState({ loading: false, data: mapped, error: null })
+        }
       })
       .catch((error) => {
         if (!cancelled) setState({ loading: false, data: null, error })

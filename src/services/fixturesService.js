@@ -37,8 +37,11 @@ export async function getFixtureById(fixtureId) {
     return fixturesMock.response.find((item) => item.fixture.id === id) ?? null
   }
 
-  // Firestore: fixtures are stored per {date}_{leagueId} document — direct lookup by fixtureId
-  // requires a separate index document or a collectionGroup query.
-  // TODO: implement lookup strategy when fixtureId-based reads are needed.
-  throw new Error(`getFixtureById(${fixtureId}): Firestore path not yet implemented`)
+  try {
+    const docRef = doc(db, 'fixtures', String(fixtureId))
+    const snapshot = await getDoc(docRef)
+    return snapshot.exists() ? snapshot.data() : null
+  } catch (err) {
+    throw new Error(`getFixtureById(${fixtureId}): ${err.message}`)
+  }
 }
