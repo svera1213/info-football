@@ -10,7 +10,7 @@ export function useLeague() {
 
 export function LeagueProvider({ children }) {
   const [leagueId, setLeagueId] = useState('2')
-
+  console.log('LeagueProvider: leagueId', leagueId)
   return (
     <LeagueContext.Provider value={{ leagueId, setLeagueId }}>
       {children}

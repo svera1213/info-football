@@ -13,7 +13,7 @@ Si alguna regla se viola: DETENER la implementación y escalar al flujo `@archit
 Las dependencias fluyen en una sola dirección, sin excepciones:
 
 ```
-pages → hooks → services → Cloud Functions → Firestore / API-Football
+pages → hooks → services → Firestore
 pages → components  (solo props, sin lógica)
 utils               (sin dependencias internas)
 lib                 (solo Firebase SDK)

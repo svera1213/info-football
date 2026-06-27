@@ -79,7 +79,7 @@ info-football/
 ### Dirección de dependencias
 
 ```
-pages → hooks → services → Cloud Functions → Firestore / API-Football
+pages → hooks → services → Firestore
 pages → components   (solo props, sin lógica)
 utils  (sin dependencias internas)
 lib    (solo Firebase SDK, sin lógica de negocio)
@@ -102,14 +102,9 @@ Custom Hook (hooks/)
   │  llama service function
   ▼
 Service (services/)
-  │  Firebase callable function
+  │  Firestore SDK call
   ▼
-Cloud Function (functions/)
-  │  verifica caché
-  ├─── HIT ──▶ Firestore → devuelve datos cacheados
-  └─── MISS ─▶ API-Football (api-sports.io)
-                  │  guarda en Firestore con TTL
-                  └─▶ devuelve datos frescos
+Firestore (Caché de datos)
 ```
 
 **Shapes de datos clave** (basados en `mocks/`):

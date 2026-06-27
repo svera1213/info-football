@@ -73,7 +73,7 @@ El arquitecto toma decisiones sobre **estructura y flujo** para funcionalidades 
 
 Confirmar que el diseño respeta:
 ```
-pages → hooks → services → Cloud Functions
+pages → hooks → services → Firestore
 pages → components (solo props)
 utils (sin dependencias internas)
 ```

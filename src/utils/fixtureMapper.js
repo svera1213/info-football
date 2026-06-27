@@ -4,9 +4,9 @@ function formatTime(isoDate) {
 }
 
 export function toFixtureSummary(raw) {
-  if (!raw) return null
+  if (!raw || !raw.data) return null
 
-  const { fixture = {}, league = {}, teams = {}, goals = {} } = raw
+  const { fixture = {}, league = {}, teams = {}, goals = {} } = raw.data
 
   return {
     id: fixture.id ?? null,

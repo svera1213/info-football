@@ -23,7 +23,7 @@ export async function getFixtureStatistics(fixtureId, teamIds) {
     const fetchPromises = teamIds.map(async (teamId) => {
       const docRef = doc(db, 'statistics', `${fixtureId}-${teamId}`)
       const snapshot = await getDoc(docRef)
-      return snapshot.exists() ? snapshot.data().response[0] : null
+      return snapshot.exists() ? snapshot.data().data : null
     })
 
     const results = await Promise.all(fetchPromises)

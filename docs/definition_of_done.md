@@ -6,10 +6,9 @@ Criterios obligatorios que toda funcionalidad DEBE cumplir para considerarse com
 
 ## 1. Arquitectura
 
-- [ ] Las dependencias fluyen en una sola dirección: `pages → hooks → services → functions`
-- [ ] Los componentes en `components/` no importan hooks de datos ni servicios
+- [ ] Las dependencias fluyen en una sola dirección: `pages → hooks → services → Firestore`
 - [ ] Toda llamada a API-Football pasa por una Cloud Function — ningún archivo en `src/` llama a la API directamente
-- [ ] Nuevas Cloud Functions implementan el patrón caché-primero en Firestore antes de llamar a la API externa
+- [ ] El cliente (via services) accede a Firestore para lectura; la escritura es responsabilidad de las Cloud Functions
 - [ ] Los archivos nuevos están en la capa correcta según su responsabilidad (ver estructura en `docs/architecture/README.md`)
 
 ---

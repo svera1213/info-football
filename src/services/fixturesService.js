@@ -1,4 +1,4 @@
-import { doc, getDoc } from 'firebase/firestore'
+import { doc, getDocs, collection, getDoc } from 'firebase/firestore'
 
 import { db } from '../lib/firebase'
 import fixturesMock from '../../mocks/fixtures.json'
@@ -6,23 +6,25 @@ import fixturesMock from '../../mocks/fixtures.json'
 const USE_MOCKS = import.meta.env.VITE_USE_MOCKS === 'true'
 
 /**
- * Returns the raw fixture list for a given league and date.
- * @param {{ leagueId: string, date: string }} params - date in YYYY-MM-DD format
- * @returns {Promise<Array>} raw API-Football response items (FixtureSummary[] after mapping)
+ * Returns all fixtures from the fixtures collection.
+ * @returns {Promise<object[]>} array of fixture data objects
  */
-export async function getFixtures({ leagueId, date }) {
+export async function getFixtures() {
   if (USE_MOCKS) {
-    // Mock mode: return raw API response array from fixtures.json
-    return fixturesMock.response
+    // Mock mode: return all fixtures from fixtures.json wrapped in { data: ... }
+    return fixturesMock.response.map((item) => ({ data: item }))
   }
 
-  // Firestore: document key is {YYYY-MM-DD}_{leagueId}, written by scheduledFixtures
   try {
-    const docRef = doc(db, 'fixtures', `${date}_${leagueId}`)
-    const snapshot = await getDoc(docRef)
-    return snapshot.exists() ? snapshot.data().response : []
+    const fixturesCollectionRef = collection(db, 'fixtures')
+    const snapshot = await getDocs(fixturesCollectionRef)
+    // Return the data directly to avoid subsequent N+1 fetches
+    return snapshot.docs.map((doc) => ({
+      id: doc.id,
+      ...doc.data(),
+    }))
   } catch (err) {
-    throw new Error(`getFixtures(${date}_${leagueId}): ${err.message}`)
+    throw new Error(`getFixtures(): ${err.message}`)
   }
 }
 
@@ -34,7 +36,8 @@ export async function getFixtures({ leagueId, date }) {
 export async function getFixtureById(fixtureId) {
   if (USE_MOCKS) {
     const id = Number(fixtureId)
-    return fixturesMock.response.find((item) => item.fixture.id === id) ?? null
+    const result = fixturesMock.response.find((item) => item.fixture.id === id) ?? null
+    return result ? { data: result } : null
   }
 
   try {
@@ -45,3 +48,4 @@ export async function getFixtureById(fixtureId) {
     throw new Error(`getFixtureById(${fixtureId}): ${err.message}`)
   }
 }
+

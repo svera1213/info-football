@@ -35,7 +35,7 @@ Leer antes de cada revisión. Los criterios de aceptación están en estos docum
 
 Confirmar que ningún import viola la dirección establecida:
 ```
-pages → hooks → services → Cloud Functions
+pages → hooks → services → Firestore
 pages → components (solo props, sin lógica)
 utils (sin dependencias internas)
 lib (solo Firebase SDK)

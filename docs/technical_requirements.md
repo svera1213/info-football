@@ -23,10 +23,10 @@ Tres capas con responsabilidades estrictas:
 | Capa | Tecnología | Responsabilidad |
 |---|---|---|
 | Cliente | React 19.2 + Vite | Renderizado, navegación, estado de UI |
-| Servidor | Firebase Cloud Functions (Node.js 18) | Proxy a API-Football, caché, lógica de negocio |
-| Persistencia | Firebase Firestore | Caché de respuestas de API-Football por `fixture.id` |
+| Servidor | Firebase Cloud Functions (Node.js 18) | Ingesta de datos, caché, lógica de negocio |
+| Persistencia | Firebase Firestore | Almacenamiento y caché de datos de API-Football |
 
-La capa cliente nunca accede directamente a Firestore para escritura ni a API-Football. La capa servidor es el único punto de entrada a datos externos.
+La capa cliente (vía services) accede directamente a Firestore para lectura de datos cacheados. La escritura y la comunicación con API-Football ocurre exclusivamente en Cloud Functions.
 
 ---
 
@@ -37,7 +37,7 @@ src/
   pages/        → una por ruta; llaman hooks; manejan loading/error/data
   components/   → UI puro; reciben props; no llaman servicios ni hooks de datos
   hooks/        → encapsulan fetch + estado { loading, data, error }
-  services/     → llaman Cloud Functions via Firebase callable HTTPS
+  services/     → acceden a Firestore via Firebase SDK para lectura de datos cacheados
   utils/        → funciones puras de transformación y formato
   lib/          → inicialización de Firebase SDK (una sola instancia)
 ```

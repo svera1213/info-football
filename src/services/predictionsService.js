@@ -20,7 +20,9 @@ export async function getFixturePrediction(fixtureId) {
   try {
     const docRef = doc(db, 'predictions', String(fixtureId))
     const snapshot = await getDoc(docRef)
-    return snapshot.exists() ? (snapshot.data().response[0] ?? null) : null
+    console.log(`getFixturePrediction(${fixtureId}): snapshot.exists()=${snapshot.exists()}`)
+    console.log(`getFixturePrediction(${fixtureId}): snapshot.data()=${JSON.stringify(snapshot.data())}`)
+    return snapshot.exists() ? (snapshot.data().data ?? null) : null
   } catch (err) {
     throw new Error(`getFixturePrediction(${fixtureId}): ${err.message}`)
   }
